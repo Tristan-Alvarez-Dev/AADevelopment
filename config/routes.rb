@@ -1,11 +1,11 @@
 Rails.application.routes.draw do
   devise_for :users
-  namespace :api do
-    namespace :v1 do
-      resources :events do
-        member do
-          post 'join'
-        end
+
+  scope path: '/', module: 'api/v1', as: 'events' do
+    resources :events do
+      member do
+        post :join
+        post :unjoin
       end
     end
   end

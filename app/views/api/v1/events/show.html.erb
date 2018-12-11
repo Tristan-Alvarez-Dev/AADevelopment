@@ -1,17 +1,19 @@
-<div class="flex justify-center flex-col items-center w-full h-full flex-col">
-  <div class="flex w-full justify-center items-center event-show">
+<div class='flex lg:justify-center md:justify-center sm:justify-end flex-col items-center w-full'>
+  <div class='flex w-full justify-center items-center event-show'>
     <% if is_user_event(@event, current_user)%>
-      <%= link_to "<i class='fas fa-edit'></i>".html_safe, edit_api_v1_event_path(@event) %>
+      <button type='button' class="btn-delete-event bg-[#f00]" data-id="<%= @event.id %>" onclick="editEvent(this)">
+        <i class='fas fa-edit'></i>
+      </button>
       <div class="inline-block mx-2">
-        <button type="button" class="btn-delete-event bg-[#f00]" data-id="<%= @event.id %>" onclick="deleteEvent(this)">
+        <button type='button' class="btn-delete-event bg-[#f00]" data-id="<%= @event.id %>" onclick="deleteEvent(this)">
           <i class='fas fa-trash'></i>
         </button>
       </div>
     <% end %>
-    <%= link_to "<i class='fas fa-arrow-left'></i> Back to events".html_safe, api_v1_events_path %>
+    <button class='xs:text-[#000]' onclick='viewAllEvents()'><i class='fas fa-arrow-left'></i> Back to events</button>
   </div>
-  <div class="flex w-full">
-    <div id="events" class="min-w-full">
+  <div class='flex w-full'>
+    <div id='events' class='min-w-full'>
       <%= render @event %>
     </div>
   </div>

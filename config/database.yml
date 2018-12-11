@@ -5,19 +5,19 @@ default: &default
 
 development:
   <<: *default
-  database: aa_development_development
+  database: <%= ENV['DB_NAME'] %>
   username: <%= ENV['DB_USER'] %>
   password: <%= ENV['DB_PASSWORD'] %>
 
 test:
   <<: *default
-  database: aa_development_test
+  database: <%= ENV['DB_NAME'] %>
   username: <%= ENV['DB_USER'] %>
   password: <%= ENV['DB_PASSWORD'] %>
 
 
 production:
   <<: *default
-  database: aa_development_production
+  database: <%= ENV['DB_NAME'] %>
   username: <%= ENV['DB_USER'] %>
   password: <%= ENV['DB_PASSWORD'] %>
