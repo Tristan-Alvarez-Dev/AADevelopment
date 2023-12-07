@@ -13,6 +13,21 @@ module.exports = {
         sans: ['Inter var', ...defaultTheme.fontFamily.sans],
       },
     },
+    colors: {
+      transparent: 'transparent',
+      current: 'currentColor',
+      'white': '#ffffff',
+      'grey': '#616e7d',
+      'green': {
+        xlight: '#dfeae8',
+        light: '#abd4c9',
+        DEFAULT: '#82bfab',
+        dark: '#82bfab',
+        xdark: '#246e58',
+      },
+      purple: '#6d4c73',
+      orange: '#e3846b',
+    },
   },
   plugins: [
     require('@tailwindcss/forms'),
