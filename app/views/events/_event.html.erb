@@ -1,32 +1,63 @@
-<div id="<%= dom_id event %>">
-  <p class="my-5">
-    <strong class="block font-medium mb-1">Name:</strong>
-    <%= event.name %>
-  </p>
+<div id="<%= dom_id event%>" class="event-card hover:bg-[#dde0bc]" >
+  <div>
+    <h1 class="event-name">
+      <%= event.name %>
+    </h1>
+    <p class="organizer">
+      Organized by <%= event.organizer.name %>
+    </p>
 
-  <p class="my-5">
-    <strong class="block font-medium mb-1">Description:</strong>
-    <%= event.description %>
-  </p>
+    <p class="my-5 description">
+      <strong class="block font-medium mb-1">Details:</strong>
+      <%= event.description %>
+    </p>
 
-  <p class="my-5">
-    <strong class="block font-medium mb-1">Date:</strong>
-    <%= event.date %>
-  </p>
+    <p class="my-5 date" >
+      <strong class="font-medium mb-1">Dated</strong>
+      <%= event.date %>
+    </p>
 
-  <p class="my-5">
-    <strong class="block font-medium mb-1">Location:</strong>
-    <%= event.location %>
-  </p>
+    <p class="my-5 location">
+      <i class="fa-solid fa-location-dot"></i>
+      <%= event.location %>
+    </p>
 
-  <p class="my-5">
-    <strong class="block font-medium mb-1">Organizer:</strong>
-    <%= event.organizer %>
-  </p>
+    <% if action_name != "show" %>
+      <div>
+        <p class="mt-5">
+          Participants:
+        </p>
+        <%= render 'joiners', { joiners: event.joiners } %>
+      </div>
 
-  <% if action_name != "show" %>
-    <%= link_to "Show this event", event, class: "rounded-lg py-3 px-5 bg-grey inline-block font-medium" %>
-    <%= link_to "Edit this event", edit_event_path(event), class: "rounded-lg py-3 ml-2 px-5 bg-grey inline-block font-medium" %>
-    <hr class="mt-6">
-  <% end %>
+      <%= link_to "Show Details", event, class: "rounded-lg py-3 px-5 bg-grey inline-block font-medium show" %>
+    <% else %>
+      <div class="flex flex-col">
+        <p class="">
+          Participants:
+        </p>
+        <div class="flex flex-col h-full my-">
+          <%= render 'all_joiners', { joiners: event.joiners } %>
+        </div>
+      </div>
+    <% end %>
+
+    <% if is_user_event(event, current_user)%>
+      <%= button_to "You are organizing this event Event", join_event_path(event), class: "my-2 bg-green-xlight", disabled: true %>
+    <% elsif is_joined(event, current_user) %>
+      <%= button_to join_event_path(event), class: "my-2 bg-green-xlight", disabled: true do %>
+        <%= content_tag(:i, '', class: 'fas fa-check mr-2') %> Joined
+      <% end %>
+    <% else %>
+      <%= button_to "Join", join_event_path(event), class: "my-2" %>
+    <% end %>
+  </div>
+
 </div>
+
+<script>
+  document.getElementsByClassName('show').addEventListener("click", function() {
+      debugger
+  });
+  
+</script>

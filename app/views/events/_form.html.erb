@@ -11,32 +11,27 @@
     </div>
   <% end %>
 
-  <div class="my-5">
+  <div class="field">
     <%= form.label :name %>
-    <%= form.text_field :name, class: "block shadow rounded-md border border-grey outline-none px-3 py-2 mt-2 w-full" %>
+    <%= form.text_field :name %>
   </div>
 
-  <div class="my-5">
+  <div class="field">
     <%= form.label :description %>
-    <%= form.text_area :description, rows: 4, class: "block shadow rounded-md border border-grey outline-none px-3 py-2 mt-2 w-full" %>
+    <%= form.text_area :description, rows: 4 %>
   </div>
 
-  <div class="my-5">
+  <div class="field">
     <%= form.label :date %>
-    <%= form.date_field :date, class: "block shadow rounded-md border border-grey outline-none px-3 py-2 mt-2 w-full" %>
+    <%= form.date_field :date %>
   </div>
 
-  <div class="my-5">
+  <div class="field">
     <%= form.label :location %>
-    <%= form.text_field :location, class: "block shadow rounded-md border border-grey outline-none px-3 py-2 mt-2 w-full" %>
+    <%= form.text_field :location %>
   </div>
 
-  <div class="my-5">
-    <%= form.label :organizer %>
-    <%= form.text_field :organizer, class: "block shadow rounded-md border border-grey outline-none px-3 py-2 mt-2 w-full" %>
-  </div>
-
-  <div class="inline">
-    <%= form.submit class: "rounded-lg py-3 px-5 bg-blue-600 text-white inline-block font-medium cursor-pointer" %>
+  <div class="actions">
+    <%= form.submit%>
   </div>
 <% end %>

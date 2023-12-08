@@ -1,8 +1,10 @@
 Rails.application.routes.draw do
   devise_for :users
-  resources :events
-  
-  get "up" => "rails/health#show", as: :rails_health_check
+  resources :events do
+    member do
+      post 'join'
+    end
+  end
 
   root "home#index"
 end

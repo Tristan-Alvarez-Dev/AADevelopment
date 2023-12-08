@@ -1,15 +1,14 @@
-<div class="mx-auto md:w-2/3 w-full flex">
-  <div class="mx-auto">
-    <% if notice.present? %>
-      <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium rounded-lg inline-block" id="notice"><%= notice %></p>
-    <% end %>
-
-    <%= render @event %>
-
-    <%= link_to "Edit this event", edit_event_path(@event), class: "mt-2 rounded-lg py-3 px-5 bg-grey inline-block font-medium" %>
-    <div class="inline-block ml-2">
-      <%= button_to "Destroy this event", event_path(@event), method: :delete, class: "mt-2 rounded-lg py-3 px-5 bg-grey font-medium" %>
+<div class="flex w-full flex-col">
+  <div class="flex w-full justify-center items-center event-show">
+    <%= link_to "Edit this event", edit_event_path(@event) %>
+    <div class="inline-block mx-2">
+      <%= button_to "Destroy this event", event_path(@event), method: :delete %>
     </div>
-    <%= link_to "Back to events", events_path, class: "ml-2 rounded-lg py-3 px-5 bg-grey inline-block font-medium" %>
+    <%= link_to "Back to events", events_path %>
+  </div>
+  <div class="flex w-full">
+    <div id="events" class="min-w-full">
+      <%= render @event %>
+    </div>
   </div>
 </div>

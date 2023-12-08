@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html class="h-full">
+<html class="h-full bg-green-xlight">
   <head>
     <title>AaDevelopment</title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -11,12 +11,17 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body class="h-full">
+  <body class="h-full flex-col">
       <%= render "layouts/navbar" %>
-      <div class="h-full bg-green-light bg-cover bg-center mx-3.5" style="background-image: url('/bg-image.jpg');"">
-        <p class="notice"><%= notice %></p>
-        <p class="alert"><%= alert %></p>
+      <div class="main-cover h-full bg-green-light bg-cover bg-center" style="background-image: url('/bg-image.jpg');">
+        <% if notice.present? %>
+          <p class="notice"><%= notice %></p> 
+        <% end %>
+        <% if alert.present? %>
+          <p class="alert"><%= alert %></p>
+        <% end %>
         <%= yield %>
       <div>
   </body>
 </html>
+

@@ -21,8 +21,8 @@ module.exports = {
       'green': {
         xlight: '#dfeae8',
         light: '#abd4c9',
-        DEFAULT: '#82bfab',
-        dark: '#82bfab',
+        DEFAULT: '#ced3a3',
+        dark: '#ced3a3',
         xdark: '#246e58',
       },
       purple: '#6d4c73',
