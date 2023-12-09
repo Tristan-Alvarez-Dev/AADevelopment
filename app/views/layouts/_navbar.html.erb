@@ -6,12 +6,6 @@
     </a>
     <div class="lg:items-center lg:w-auto right-nav" id="navbarSupportedContent">
       <ul class="flex items-center text-gray-700">
-        <li class="mr-4">
-          <%= link_to 'Create Event', new_event_path %>
-        </li>
-        <li class="mr-4">
-          <%= link_to 'Events', events_path %>
-        </li>
         <% unless current_user.present? %>
           <li class="mr-4">
             <%= link_to 'Sign in', new_user_session_path %>
@@ -21,6 +15,12 @@
           </li>
         <% else %>    
           <li class="mr-4">
+            <%= link_to 'Create Event', new_api_v1_event_path %>
+          </li>
+          <li class="mr-4" id='all-events-btn'>
+            <%= link_to 'Events'%>
+          </li>
+          <li>
             <%= button_to 'Sign out', destroy_user_session_path, method: :delete %>
           </li>
         <% end %>

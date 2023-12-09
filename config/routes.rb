@@ -1,8 +1,12 @@
 Rails.application.routes.draw do
   devise_for :users
-  resources :events do
-    member do
-      post 'join'
+  namespace :api do
+    namespace :v1 do
+      resources :events do
+        member do
+          post 'join'
+        end
+      end
     end
   end
 

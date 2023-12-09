@@ -30,7 +30,10 @@
         <%= render 'joiners', { joiners: event.joiners } %>
       </div>
 
-      <%= link_to "Show Details", event, class: "rounded-lg py-3 px-5 bg-grey inline-block font-medium show" %>
+      <button class="rounded-lg py-3 px-5 bg-grey inline-block font-medium show" data-id="<%= event.id %>" onclick="showEvent(this)">
+        Show Details
+      </button>
+
     <% else %>
       <div class="flex flex-col">
         <p class="">
@@ -43,13 +46,13 @@
     <% end %>
 
     <% if is_user_event(event, current_user)%>
-      <%= button_to "You are organizing this event Event", join_event_path(event), class: "my-2 bg-green-xlight", disabled: true %>
+      <%= button_to "You are organizing this event Event", join_api_v1_event_path(event), class: "my-2 bg-green-xlight", disabled: true %>
     <% elsif is_joined(event, current_user) %>
-      <%= button_to join_event_path(event), class: "my-2 bg-green-xlight", disabled: true do %>
+      <%= button_to join_api_v1_event_path(event), class: "my-2 bg-green-xlight", disabled: true do %>
         <%= content_tag(:i, '', class: 'fas fa-check mr-2') %> Joined
       <% end %>
     <% else %>
-      <%= button_to "Join", join_event_path(event), class: "my-2" %>
+      <%= button_to "Join", join_api_v1_event_path(event), class: "my-2" %>
     <% end %>
   </div>
 

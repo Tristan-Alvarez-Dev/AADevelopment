@@ -4,12 +4,13 @@
 
 @layer components {
   .notice, .alert {
-    @apply bg-green-xdark border rounded-md shadow-md text-white w-1/5 p-1
+    @apply bg-green-xdark border rounded-md shadow-md text-white w-1/5 p-5
   }
 
   .card {
     @apply w-full max-w-sm p-4 border border-grey rounded-lg shadow sm:p-6 md:p-8 bg-green border-grey
   }
+  
   .card form {
     @apply space-y-6
   }
@@ -64,12 +65,7 @@
 
   .event-card {
     @apply w-full md:w-2/5 border border-green-xdark bg-green shadow-md border-2 rounded-md p-6 flex flex-col md:flex-row justify-start;
-  
-    /* Default margin for screens larger than or equal to md */
     @apply m-12;
-  
-    /* Media query for screens smaller than md (mobile) */
-    
     @apply md:m-1
   }
 

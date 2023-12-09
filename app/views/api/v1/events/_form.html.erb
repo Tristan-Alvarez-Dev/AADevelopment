@@ -1,11 +1,11 @@
-<%= form_with(model: event, class: "contents") do |form| %>
-  <% if event.errors.any? %>
+<%= form_with(model: [:api, :v1, event], local: true) do |form| %>
+  <% if @event.errors.any? %>
     <div id="error_explanation" class="bg-red-50 text-red-500 px-3 py-2 font-medium rounded-lg mt-3">
-      <h2><%= pluralize(event.errors.count, "error") %> prohibited this event from being saved:</h2>
+      <h2><%= pluralize(@event.errors.count, "error") %> prohibited this event from being saved:</h2>
 
       <ul>
-        <% event.errors.each do |error| %>
-          <li><%= error.full_message %></li>
+        <% @event.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
         <% end %>
       </ul>
     </div>

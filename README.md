@@ -1,24 +1,37 @@
-# README
+# Event Management App
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+The Event Management App is a Ruby on Rails application for managing events.
 
-Things you may want to cover:
+## Setup
 
-* Ruby version
+### Prerequisites
 
-* System dependencies
+Before you begin, make sure you have the following installed:
 
-* Configuration
+- [RVM (Ruby Version Manager)](https://rvm.io/)
+- Ruby 3.2.2
+- Rails 7.1.0
 
-* Database creation
+### Installation
 
-* Database initialization
+If you don't have Ruby 3.2.2 installed, you can use RVM to install it:
 
-* How to run the test suite
+```bash
+`rvm install 3.2.2`
+`gem install rails -v 7.1.0`
+ 
+clone repo
 
-* Services (job queues, cache servers, search engines, etc.)
+setup .env as per .env.example
 
-* Deployment instructions
+`cd AA-Development`
 
-* ...
+`bundle install`
+
+`rails db:create`
+
+`rails db:migrate`
+
+`rails server`
+
+Visit http://localhost:3000 in your browser.

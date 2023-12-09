@@ -9,9 +9,11 @@
 
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
+    <%= javascript_include_tag 'application' %>
+    <%= javascript_include_tag 'events' %>
   </head>
 
-  <body class="h-full flex-col">
+  <body class="h-full flex-col body">
       <%= render "layouts/navbar" %>
       <div class="main-cover h-full bg-green-light bg-cover bg-center" style="background-image: url('/bg-image.jpg');">
         <% if notice.present? %>
@@ -20,7 +22,9 @@
         <% if alert.present? %>
           <p class="alert"><%= alert %></p>
         <% end %>
-        <%= yield %>
+        <div class="main-body flex h-full">
+          <%= yield %>
+        </div>
       <div>
   </body>
 </html>

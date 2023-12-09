@@ -1,9 +1,16 @@
+module Api
+  module V1
 class EventsController < ApplicationController
   before_action :authenticate_user!
-  before_action :set_event, only: %i[ show edit update destroy join]
+  before_action :set_event, only: %i[ show edit update destroy join ]
   
   def index
     @events = Event.all
+    render 'index'
+  end
+
+  def show
+    render 'show'
   end
 
   def new
@@ -15,7 +22,7 @@ class EventsController < ApplicationController
 
     respond_to do |format|
       if @event.save
-        format.html { redirect_to event_url(@event), notice: "Event was successfully created." }
+        format.html { redirect_to api_v1_events_url(@event), notice: "Event was successfully created." }
         format.json { render :show, status: :created, location: @event }
       else
         format.html { render :new, status: :unprocessable_entity }
@@ -29,7 +36,7 @@ class EventsController < ApplicationController
   def update
     respond_to do |format|
       if @event.update(event_params)
-        format.html { redirect_to event_url(@event), notice: "Event was successfully updated." }
+        format.html { redirect_to api_v1_events_url(@event), notice: "Event was successfully updated." }
         format.json { render :show, status: :ok, location: @event }
       else
         format.html { render :edit, status: :unprocessable_entity }
@@ -42,7 +49,7 @@ class EventsController < ApplicationController
     @event.destroy!
 
     respond_to do |format|
-      format.html { redirect_to events_url, notice: "Event was successfully destroyed." }
+      format.html { redirect_to api_v1_events_url, notice: "Event was successfully deleted." }
       format.json { head :no_content }
     end
   end
@@ -50,7 +57,7 @@ class EventsController < ApplicationController
   def join
     @event.joiners << current_user
 
-    redirect_to event_path(@event)
+    redirect_to api_v1_event_path(@event)
   end
 
   private
@@ -62,4 +69,6 @@ class EventsController < ApplicationController
     def event_params
       params.require(:event).permit(:name, :description, :date, :location, :organizer)
     end
+end
+end
 end

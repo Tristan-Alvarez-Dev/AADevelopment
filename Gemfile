@@ -5,6 +5,9 @@ ruby "3.2.2"
 gem 'dotenv', '~> 2.1', '>= 2.1.1'
 gem 'devise', '~> 4.9.2'
 gem "font-awesome-sass", "~> 6.5"
+gem 'jquery-rails'
+gem 'jquery-slick-rails'
+gem 'jquery-ui-rails', '>= 6.0.1'
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
 gem "rails", "~> 7.1.2"
